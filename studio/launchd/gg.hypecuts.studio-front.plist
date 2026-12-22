@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- HypeCuts Studio: дашборд. Держит процесс живым: старт при входе, рестарт при падении. -->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>gg.hypecuts.studio-front</string>
+    <key>ProgramArguments</key>
+    <array><string>/opt/homebrew/bin/node</string><string>node_modules/next/dist/bin/next</string><string>start</string><string>-p</string><string>4101</string><string>-H</string><string>127.0.0.1</string></array>
+    <key>WorkingDirectory</key>
+    <string>/Users/you/Desktop/hypecuts/studio/front</string>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>NODE_ENV</key><string>production</string>
+        <!-- ffmpeg, docker, claude (~/.local/bin) — launchd не читает .zshrc -->
+        <key>PATH</key>
+        <string>/Users/you/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    </dict>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <!-- Не чаще раза в 15 с: если Postgres ещё не поднялся, бэк падает и ждёт -->
+    <key>ThrottleInterval</key>
+    <integer>15</integer>
+    <key>ProcessType</key>
+    <string>Interactive</string>
+    <key>StandardOutPath</key>
+    <string>/Users/you/Desktop/hypecuts/studio/.data/logs/front.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/you/Desktop/hypecuts/studio/.data/logs/front.log</string>
+</dict>
+</plist>

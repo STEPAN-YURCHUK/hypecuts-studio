@@ -1,0 +1,23 @@
+# Локальная инфраструктура HypeCuts Studio. Порты 5450/6450 — остальные заняты другими проектами.
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: hypecuts
+      POSTGRES_PASSWORD: hypecuts
+      POSTGRES_DB: hypecuts
+    ports:
+      - '127.0.0.1:5450:5432'
+    volumes:
+      - ./.data/postgres:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    # AOF: очередь Bull переживает перезапуск контейнера и Mac
+    command: ['redis-server', '--appendonly', 'yes', '--appendfsync', 'everysec']
+    ports:
+      - '127.0.0.1:6450:6379'
+    volumes:
+      - ./.data/redis:/data

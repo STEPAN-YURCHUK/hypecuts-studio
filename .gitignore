@@ -1,0 +1,46 @@
+# --- HypeCuts: в git только код, шаблоны, инструкции агентов и конфиги. Медиа и секреты — нет.
+
+# Медиа (исходники ~11 ГБ, клипы, превью)
+исходники/
+клипы/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.m4a
+*.wav
+*.ts.part
+# окна VOD Scout — .ts видео (не TypeScript!) лежат только в исходники/, которые и так исключены
+
+# Рабочие кадры/проверки в _work (скрипты и шрифты — в git)
+_work/*.jpg
+_work/*.png
+_work/htg/*.jpg
+_work/whisper_small_en/
+_work/esrgan/
+
+# Окружение и сборки
+.venv/
+node_modules/
+dist/
+.next/
+*.tsbuildinfo
+
+# Секреты и сессии — НИКОГДА в git
+.env
+.env.*
+!.example.env
+*.env
+!.example.env
+studio/.browser-profile/
+studio/back/mcp/*.token
+
+# Данные Studio (база в Docker-томе, бэкапы, логи, рабочие файлы агентов)
+studio/.data/
+
+# Генерируется из базы (playbook)
+playbook.json
+
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,8 @@
+.data/
+.browser-profile/
+node_modules/
+dist/
+.env
+.*.env
+!.example.env
+.next/

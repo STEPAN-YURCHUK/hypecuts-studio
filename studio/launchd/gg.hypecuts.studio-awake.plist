@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  HypeCuts Studio: не даёт Mac уснуть, пока он от сети (без sudo, в отличие от pmset).
+  -i — не засыпать от простоя, -m — не усыплять диск, -s — не засыпать системе на питании от сети.
+  Экран гаснет как обычно. От батареи Mac спит штатно. Закрытая крышка без монитора — всё равно сон.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>gg.hypecuts.studio-awake</string>
+    <key>ProgramArguments</key>
+    <array><string>/usr/bin/caffeinate</string><string>-ims</string></array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+</dict>
+</plist>

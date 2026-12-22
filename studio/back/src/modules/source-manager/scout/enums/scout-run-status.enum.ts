@@ -1,0 +1,9 @@
+/** SCANNING → DECIDING → FETCHING → DONE; NOTHING_NEEDED — запас полный; FAILED. */
+export enum ScoutRunStatusEnum {
+    SCANNING = 'SCANNING',
+    DECIDING = 'DECIDING',
+    FETCHING = 'FETCHING',
+    DONE = 'DONE',
+    NOTHING_NEEDED = 'NOTHING_NEEDED',
+    FAILED = 'FAILED',
+}

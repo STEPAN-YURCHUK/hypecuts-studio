@@ -1,0 +1,10 @@
+{
+    "development": {
+        "username": "hypecuts",
+        "password": "hypecuts",
+        "database": "hypecuts",
+        "host": "127.0.0.1",
+        "port": 5450,
+        "dialect": "postgres"
+    }
+}
